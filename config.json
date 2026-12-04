@@ -1,6 +1,6 @@
 {
     "RAMSize": 65536,
-    "EntryFile": "Fibonacci.asom",
+    "EntryFile": "HelloWorld.asom",
     "MemoryMap": {
         "PC": 65535
     }

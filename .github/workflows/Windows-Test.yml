@@ -1,0 +1,38 @@
+name: ASOM Windows Runtime
+
+on:
+  workflow_dispatch:
+    inputs:
+      program:
+        description: "Select an ASOM program"
+        required: true
+        type: choice
+        default: HelloWorld.asom
+        options:
+          - HelloWorld.asom
+          - Fibonacci.asom
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: windows-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Run ASOM
+        shell: pwsh
+        env:
+          PROGRAM: ${{ inputs.program }}
+        run: |
+          $config = Get-Content config.json -Raw | ConvertFrom-Json
+          $config.EntryFile = $env:PROGRAM
+          $config | ConvertTo-Json -Depth 10 | Set-Content config.json
+
+          .\AsomRuntime_Windows.exe
+          exit $LASTEXITCODE

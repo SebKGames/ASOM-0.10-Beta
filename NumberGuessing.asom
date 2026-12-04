@@ -1,0 +1,26 @@
+; Number Guessing Game!
+
+ASSIGN Secret, #0
+ASSIGN Guess, #1
+ASSIGN Bool, #2
+
+SET Secret, 0
+SET Guess, 0
+
+RANDOM Secret, 1, 100
+LOG "Guess a number between 1 and 100!"
+INPUT Guess
+
+IF Bool, Guess > Secret
+GOTO 21, Bool
+IF Bool, Guess < Secret
+GOTO 24, Bool
+
+LOG "You Win!"
+HALT
+
+LOG "Too high!"
+GOTO 11
+
+LOG "Too low!"
+GOTO 11

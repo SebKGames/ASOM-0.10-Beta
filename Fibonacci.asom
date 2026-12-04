@@ -1,0 +1,18 @@
+; Fibonacci Counter
+
+ASSIGN A, #0
+ASSIGN B, #1
+ASSIGN Temp, #2
+ASSIGN Count, #3
+SET A, 0
+SET B, 1
+SET Count, 0
+
+LOG A
+MATH Temp, A + B
+SET A, B
+SET B, Temp
+MATH Count, Count + 1
+IF #4, Count < 10
+GOTO 9, #4
+HALT

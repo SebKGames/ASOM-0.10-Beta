@@ -1,0 +1,23 @@
+; Magic 8 Ball
+
+ASSIGN Question, #0
+ASSIGN Answer, #1
+ASSIGN Bool, #2
+LOG "Ask me a question!"
+INPUT Question
+RANDOM Answer, 1, 4
+IF Bool, Answer == 1
+GOTO 15, Bool
+IF Bool, Answer == 2
+GOTO 17, Bool
+IF Bool, Answer == 3
+GOTO 19, Bool
+GOTO 21
+LOG "Definitely!"
+HALT
+LOG "Probably not."
+HALT
+LOG "Ask again later."
+HALT
+LOG "The chicken says yes."
+HALT
